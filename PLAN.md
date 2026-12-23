@@ -48,7 +48,7 @@ NumPy를 C 확장 없이 순수 파이썬으로 옮긴다. 사용자는 `import 
 
 | 항목 | 이유와 처리 |
 |---|---|
-| NumPy C API / ABI | SciPy, Numba, Matplotlib처럼 NumPy C API로 컴파일된 패키지는 PyNumerus 배열을 직접 받을 수 없다. 순수 파이썬 패키지만 연동 대상이다. |
+| NumPy C API / ABI | SciPy, Numba, Matplotlib처럼 NumPy C API로 컴파일된 패키지는 PyNumerus 배열을 직접 받을 수 없다. 순수 파이썬 패키지만 연동 대상이다. SciPy와 Matplotlib은 순수 파이썬판을 따로 만든다([11절](#11-후속-프로젝트)). |
 | `numpy.f2py` | Fortran 컴파일러와 C 확장을 만드는 도구라 목적이 맞지 않는다. 이름은 두고 호출하면 이유를 설명하는 예외를 낸다. |
 | 80/128비트 `longdouble` | 표준 라이브러리로 다룰 수 없다. Windows용 NumPy처럼 `float64`와 같은 정밀도로 둔다. |
 | `__array_interface__`의 메모리 주소, DLPack | 주소를 얻으려면 `ctypes`가 필요하다. 있으면 제공하고, 없으면 예외를 낸다. |
@@ -273,3 +273,16 @@ SVML, Highway, x86-simd-sort, libdivide, pythoncapi-compat는 C와 SIMD 전용�
 | 속도 | 원소당 약 100 ns라 큰 배열 연산은 NumPy보다 훨씬 느리다. | 용도를 README에 밝히고 원소별 루프를 줄인다. |
 | 끝자리 차이 | 초월함수와 선형대수는 비트 단위로 같을 수 없다. | 2절의 기준으로 판정한다. |
 | `__version__` | 제3자 코드가 `np.__version__`을 보고 분기한다. | 1.0부터 대상 NumPy 버전을 돌려줄지 6단계 전에 정한다. |
+
+## 11. 후속 프로젝트
+
+SciPy와 Matplotlib의 순수 파이썬판을 같은 조직에서 만든다. **PyNumerus와 PyAilurus가 모두 완성(1.0)된 뒤에 시작한다.** 둘 다 PyNumerus에 의존하고 PyAilurus의 `Series`와 `DataFrame`을 입력으로 받을 수 있게 한다.
+
+| 이름 | 원본 | 임포트 | 확인할 일 |
+|---|---|---|---|
+| PyScientia | SciPy | `import scientia as sp` | `pyscientia`, `scientia` 모두 PyPI에서 비어 있음 |
+| PyDiagramma | Matplotlib | `import diagramma.pyplot as plt` | `pydiagramma`, `diagramma` 모두 PyPI에서 비어 있음 |
+
+(PyPI 확인일: 2026-12-23)
+
+지금 단계에서는 저장소를 만들지 않는다. 다만 PyNumerus 1.0의 범위를 정할 때 두 프로젝트가 쓸 `linalg`, `fft`, `random`, 버퍼 프로토콜, `__array_ufunc__`가 빠지지 않게 한다. Matplotlib은 NumPy 말고도 `contourpy`, `kiwisolver`, `pillow`처럼 컴파일된 패키지에 의존하므로, 이들을 어떻게 대체할지는 PyDiagramma 계획서에서 정한다.
