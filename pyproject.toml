@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pynumerus"
+dynamic = ["version"]
+description = "A pure-Python port of NumPy with no dependencies"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "HY Project (PPP division)" }]
+keywords = ["numpy", "array", "pure-python", "raspberry-pi", "armv6"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+]
+# Runtime dependencies must stay empty: standard library only.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/PurePyProject/PyNumerus"
+Issues = "https://github.com/PurePyProject/PyNumerus/issues"
+
+[dependency-groups]
+dev = ["pytest>=8.3.4"]
+
+[tool.hatch.version]
+path = "src/numerus/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/numerus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
